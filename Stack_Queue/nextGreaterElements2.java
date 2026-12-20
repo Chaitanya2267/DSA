@@ -18,3 +18,24 @@ class Solution {
         return ans;
     }
 }
+
+class Solution {
+    public int[] nextGreaterElements(int[] nums) {
+        int n = nums.length;
+        int[] ans = new int[n];
+        Arrays.fill(ans, -1);
+        Deque<Integer> seen = new ArrayDeque<>();
+
+        for(int i = 2 * n - 1; i>= 0; i--) {
+            int index = i % n;
+            while(!seen.isEmpty() && seen.peek() <= nums[index]) {
+                seen.pop();
+            }
+            if(i < n && !seen.isEmpty()) {
+                ans[index] = seen.peek();
+            }
+            seen.push(nums[index]);
+        }
+        return ans;
+    }
+}
